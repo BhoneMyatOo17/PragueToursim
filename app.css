@@ -1,0 +1,268 @@
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f5f1;
+  --text: #333333;
+  --heading: #003049;
+  --red: #c1121f;
+  --track: #003049;
+}
+
+html.dark {
+  --bg: #0d1b26;
+  --bg-soft: #132532;
+  --text: #f3f2ee;
+  --heading: #f3f2ee;
+  --red: #c1121f;
+  --track: #f3f2ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 4rem;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color .5s ease, color .5s ease;
+}
+
+.bg-app {
+  background-color: var(--bg);
+  transition: background-color .5s ease;
+}
+
+.bg-app-soft {
+  background-color: var(--bg-soft);
+  transition: background-color .5s ease;
+}
+
+.text-heading {
+  color: var(--heading);
+  transition: color .5s ease;
+}
+
+.text-body {
+  color: var(--text);
+  transition: color .5s ease;
+}
+
+.border-app {
+  border-color: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+.site-nav {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color .4s ease, border-color .4s ease;
+}
+
+.site-nav.scrolled {
+  background-color: var(--red);
+  border-bottom-color: rgba(255, 255, 255, .15);
+}
+
+.site-nav,
+.site-nav a,
+.site-nav button {
+  color: #ffffff;
+}
+
+.site-nav a,
+.site-nav button {
+  transition: color .3s ease, border-color .3s ease;
+}
+
+.site-nav .nav-icon-btn {
+  border-color: rgba(255, 255, 255, .35);
+}
+
+.site-nav .nav-logo {
+  filter: brightness(0) invert(1);
+}
+
+.site-nav:not(.scrolled) a:hover {
+  color: var(--red);
+}
+
+.site-nav:not(.scrolled) .nav-icon-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.site-nav.scrolled a:hover {
+  color: rgba(255, 255, 255, .68);
+}
+
+.site-nav.scrolled .nav-icon-btn:hover {
+  border-color: rgba(255, 255, 255, .7);
+  color: rgba(255, 255, 255, .7);
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity .8s ease;
+}
+
+#hero-light {
+  background-image: url('img/hero-light.jpg');
+  opacity: 1;
+  filter: brightness(1.06) saturate(1.05);
+}
+
+#hero-dark {
+  background-image: url('img/hero-dark.jpg');
+  opacity: 0;
+}
+
+html.dark #hero-light {
+  opacity: 0;
+}
+
+html.dark #hero-dark {
+  opacity: 1;
+}
+
+.hero-copy {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .45);
+}
+
+.icon-swap {
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+#icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+#icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.6);
+  position: absolute;
+}
+
+html.dark #icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(.6);
+}
+
+html.dark #icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  position: absolute;
+}
+
+#tram-journey {
+  position: relative;
+  overflow: hidden;
+}
+
+#tram-track-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.rail-bed {
+  fill: none;
+  stroke: var(--track);
+  opacity: .10;
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.rail-tie {
+  fill: none;
+  stroke: var(--track);
+  opacity: .35;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.rail-edge {
+  fill: none;
+  stroke: var(--track);
+  opacity: .55;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#tram-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  will-change: transform;
+}
+
+#tram-sprite {
+  display: block;
+  width: 205px;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .28));
+  transition: transform .4s ease;
+}
+
+.journey-card {
+  background-color: color-mix(in srgb, var(--bg-soft) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  position: relative;
+  z-index: 20;
+}
+
+.journey-photo {
+  position: relative;
+}
+
+.journey-photo--see {
+  z-index: 5;
+}
+
+.journey-photo--move {
+  z-index: 20;
+}
+
+.eyebrow {
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  * {
+    transition-duration: .01ms !important;
+  }
+}

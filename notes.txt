@@ -1,0 +1,7 @@
+Things to update
+1. page snap not working after First Two sections
+2. Hero image moving when scrolled like inset design
+3. CZ EN toggle
+4. Language setup with proper procedure
+5. light/dark shortcut ----
+6. Czech flag on scroll

@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Domů",
+    "about": "O městě",
+    "see": "Co vidět",
+    "move": "Doprava",
+    "guide": "Průvodce"
+  },
+  "hero": {
+    "eyebrow": "Praha · Česká republika",
+    "title": "Město sta věží na vás čeká",
+    "subtitle": "Dlážděné uličky, gotické věže a řeka, která nese tisíc let historie. Pojďte poznat Prahu tak, jak si to zaslouží — pomalu, pěšky a tramvají.",
+    "cta": "Začít objevovat"
+  },
+  "about": {
+    "eyebrow": "Hlavní město Čech",
+    "title": "Praha ve zkratce",
+    "body": "Praha, rozkročená nad řekou Vltavou, sbírá už přes tisíc let věže, nádvoří a legendy, aniž by ztratila své měřítko. Její Staré Město přečkalo 20. století téměř nedotčené, takže procházka tudy působí spíš jako krok zpátky napříč gotickou, barokní a secesní vrstvou než jako obyčejné prohlížení památek — most po mostě a kopec po kopci.",
+    "tag1": "Kořeny v 9. století",
+    "tag2": "Řeka Vltava",
+    "tag3": "Staré Město pod ochranou UNESCO"
+  },
+  "see": {
+    "eyebrow": "Sledujte koleje",
+    "title": "Co vidět v Praze",
+    "subtitle": "Čtyři zastávky, kolem kterých se dá postavit celé odpoledne — rolujte a sledujte, jak tramvaj sleduje trasu.",
+    "card1": {
+      "title": "Karlův most",
+      "body": "Kamenný most ze 14. století lemovaný barokními sochami, nejrušnější — a nejkrásnější — za úsvitu."
+    },
+    "card2": {
+      "title": "Pražský hrad",
+      "body": "Největší starověký hradní komplex na světě, který stále shlíží na město z Hradčan."
+    },
+    "card3": {
+      "title": "Orloj",
+      "body": "Funkční středověké hodiny na Staroměstském náměstí, které každou hodinu předvádějí průvod apoštolů."
+    },
+    "card4": {
+      "title": "Petřín",
+      "body": "Vyjděte pěšky — nebo lanovkou — za sady, mini Eiffelovkou a nejkrásnějším výhledem na město."
+    }
+  },
+  "move": {
+    "eyebrow": "Nastupovat, prosím",
+    "title": "Doprava po Praze",
+    "subtitle": "Tramvaj je nejrychlejší způsob, jak se cítit jako místní. A takhle se pohybuje zbytek města.",
+    "card1": {
+      "title": "Tramvaj",
+      "body": "Hustá, častá a malebná — červenokrémové tramvaje jsou páteří města."
+    },
+    "card2": {
+      "title": "Metro",
+      "body": "Tři linky, hluboké stanice z minulého století a nejrychlejší způsob, jak se dostat přes celé město."
+    },
+    "card3": {
+      "title": "Autobus",
+      "body": "Zaplní mezery, kam tramvaj ani metro nedosáhnou, hlavně směrem k okrajovým čtvrtím."
+    },
+    "card4": {
+      "title": "Pěšky",
+      "body": "Staré Město a Malá Strana odmění chůzi víc než jakákoli jízdenka."
+    }
+  },
+  "guide": {
+    "eyebrow": "Než vyrazíte",
+    "title": "Získejte náš průvodce Prahou zdarma",
+    "subtitle": "Mapy, tipy na tramvaj a užší výběr míst, která stojí za váš omezený čas — přímo do vaší schránky.",
+    "emailPlaceholder": "vy@example.com",
+    "send": "Odeslat",
+    "sentMessage": "Odesláno na e-mail!"
+  },
+  "footer": {
+    "tagline": "Průvodce cestovatele Městem sta věží.",
+    "exploreHeading": "Objevujte",
+    "exploreAbout": "O Praze",
+    "exploreSee": "Co vidět",
+    "exploreMove": "Doprava",
+    "planHeading": "Plánování",
+    "planGuide": "Průvodce",
+    "planStay": "Kde se ubytovat",
+    "planContact": "Kontakt",
+    "followHeading": "Sledujte nás",
+    "copyright": "© 2026 Průvodce Prahou. Pouze pro inspiraci.",
+    "privacy": "Soukromí",
+    "terms": "Podmínky"
+  }
+}

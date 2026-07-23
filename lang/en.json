@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "see": "Things to See",
+    "move": "Getting Around",
+    "guide": "Travel Guide"
+  },
+  "hero": {
+    "eyebrow": "Praha · Czech Republic",
+    "title": "The City of a Hundred Spires Is Waiting",
+    "subtitle": "Cobblestone lanes, Gothic towers and a river that has carried a thousand years of history. Come see Prague the way it deserves to be seen — slowly, on foot, and by tram.",
+    "cta": "Start Exploring"
+  },
+  "about": {
+    "eyebrow": "A Bohemian Capital",
+    "title": "Prague, in Brief",
+    "body": "Straddling the Vltava River, Prague has spent over a thousand years collecting spires, courtyards and legends without ever losing its scale. Its Old Town survived the 20th century almost untouched, so wandering here feels less like sightseeing and more like stepping backward through Gothic, Baroque and Art Nouveau layers, one bridge and one hill at a time.",
+    "tag1": "9th-century roots",
+    "tag2": "Vltava River",
+    "tag3": "UNESCO Old Town"
+  },
+  "see": {
+    "eyebrow": "Follow the Rails",
+    "title": "Things to See in Prague",
+    "subtitle": "Four stops worth building a whole afternoon around — scroll and watch the tram trace the route.",
+    "card1": {
+      "title": "Charles Bridge",
+      "body": "A 14th-century stone crossing lined with baroque statues, busiest — and best — at sunrise."
+    },
+    "card2": {
+      "title": "Prague Castle",
+      "body": "The largest ancient castle complex in the world, still watching over the city from Hradčany hill."
+    },
+    "card3": {
+      "title": "Astronomical Clock",
+      "body": "A working medieval clock in Old Town Square that still puts on an hourly show of apostles."
+    },
+    "card4": {
+      "title": "Petřín Hill",
+      "body": "Climb — or ride the funicular — for orchards, a mini Eiffel Tower and the best skyline view in town."
+    }
+  },
+  "move": {
+    "eyebrow": "Now Boarding",
+    "title": "Getting Around Prague",
+    "subtitle": "The tram is the fastest way to feel like a local. Here's how the rest of the city moves.",
+    "card1": {
+      "title": "Tram",
+      "body": "Dense, frequent and scenic — the red-and-cream trams are the backbone of the city."
+    },
+    "card2": {
+      "title": "Metro",
+      "body": "Three lines, deep Soviet-era stations, and the quickest way across town."
+    },
+    "card3": {
+      "title": "Bus",
+      "body": "Fills the gaps trams and metro don't reach, especially toward the outer districts."
+    },
+    "card4": {
+      "title": "On Foot",
+      "body": "The Old Town and Malá Strana reward walking more than any ticket ever will."
+    }
+  },
+  "guide": {
+    "eyebrow": "Before You Go",
+    "title": "Get Our Prague Travel Guide, Free",
+    "subtitle": "Maps, tram tips and a shortlist of places worth your limited time — straight to your inbox.",
+    "emailPlaceholder": "you@example.com",
+    "send": "Send",
+    "sentMessage": "Sent to email!"
+  },
+  "footer": {
+    "tagline": "A traveler's guide to the City of a Hundred Spires.",
+    "exploreHeading": "Explore",
+    "exploreAbout": "About Prague",
+    "exploreSee": "Things to See",
+    "exploreMove": "Getting Around",
+    "planHeading": "Plan",
+    "planGuide": "Travel Guide",
+    "planStay": "Where to Stay",
+    "planContact": "Contact",
+    "followHeading": "Follow",
+    "copyright": "© 2026 Prague Travel Guide. For inspiration only.",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  }
+}

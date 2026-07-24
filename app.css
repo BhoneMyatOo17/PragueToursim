@@ -2,9 +2,9 @@
   --bg: #ffffff;
   --bg-soft: #f6f5f1;
   --text: #333333;
-  --heading: #003049;
-  --red: #c1121f;
-  --track: #003049;
+  --heading: #11457E;
+  --red: #D7141A;
+  --track: #11457E;
 }
 
 html.dark {
@@ -12,18 +12,13 @@ html.dark {
   --bg-soft: #132532;
   --text: #f3f2ee;
   --heading: #f3f2ee;
-  --red: #c1121f;
+  --red: #D7141A;
   --track: #f3f2ee;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scroll-padding-top: 4rem;
-}
-
-.snap-section {
-  scroll-snap-align: start;
 }
 
 body {
@@ -110,10 +105,14 @@ body {
 
 .hero-layer {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 130%;
   background-size: cover;
   background-position: center;
   transition: opacity .8s ease;
+  will-change: transform;
 }
 
 #hero-light {
@@ -249,6 +248,28 @@ html.dark #icon-moon {
   color: var(--red);
 }
 
+.lang-option {
+  opacity: .55;
+  transition: opacity .3s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.lang-option[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.lang-option:hover {
+  opacity: .85;
+}
+
+.lang-option[aria-pressed="true"]:hover {
+  opacity: 1;
+}
+
 input:focus-visible,
 button:focus-visible,
 a:focus-visible {
@@ -259,10 +280,13 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-    scroll-snap-type: none;
   }
 
   * {
     transition-duration: .01ms !important;
+  }
+
+  .hero-layer {
+    transform: none !important;
   }
 }

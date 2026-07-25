@@ -1,7 +1,8 @@
 Things to update
-1. page snap not working after First Two sections
+1. page snap not working after First Two sections -- Removed because section heights aren't even
 2. Hero image moving when scrolled like inset design
-3. CZ EN toggle
-4. Language setup with proper procedure
-5. light/dark shortcut ----
-6. Czech flag on scroll
+3. CZ EN toggle -- done
+4. Language setup with proper procedure https://reverieinc.com/blog/create-multilingual-website-html/ -- done
+5. light/dark shortcut --- 'T' on keyboard
+6. Czech flag on scroll --- does not work in practice, too literal (Scrapped)
+7. ReadMe file with Process explanations on 23

@@ -1,11 +1,8 @@
 (function () {
-      // ---------- THEME TOGGLE ----------
       const root = document.documentElement;
       const themeToggle = document.getElementById('theme-toggle');
       const tramSprite = document.getElementById('tram-sprite');
 
-      // Every image that should swap between a light-mode and dark-mode version
-      // just needs data-light="..." and data-dark="..." attributes — no per-image code needed.
       function updateThemedImages(isDark) {
         document.querySelectorAll('[data-light][data-dark]').forEach(function (img) {
           const target = isDark ? img.getAttribute('data-dark') : img.getAttribute('data-light');
@@ -27,9 +24,6 @@
         applyTheme(!root.classList.contains('dark'));
       });
 
-      // Press "T" to toggle light/dark instantly — handy for quickly checking the
-      // design in both modes without hunting for the toggle button. Ignored while
-      // typing in an input/textarea/select or a contenteditable area.
       window.addEventListener('keydown', function (e) {
         if (e.key !== 't' && e.key !== 'T') return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -43,18 +37,10 @@
         applyTheme(!root.classList.contains('dark'));
       });
 
-      // ---------- HERO PARALLAX ----------
-      // The hero background layers (#hero-light / #hero-dark) are sized taller
-      // than the hero section in CSS (130% height, -15% top) so there's spare
-      // image to reveal as we shift it — no gaps at the edges. As the user
-      // scrolls down through the hero, the background moves upward at a
-      // fraction of the scroll speed (PARALLAX_SPEED), giving the classic
-      // "background drifts slower than the page" effect rather than moving
-      // 1:1 with the scrollbar.
       const heroSection = document.getElementById('home');
       const heroLayers = document.querySelectorAll('.hero-layer');
-      const PARALLAX_SPEED = 0.35; // 0 = no movement, 1 = moves with scroll
-      const PARALLAX_SLACK = 0.15; // must match the hero-layer's spare height/top % in app.css
+      const PARALLAX_SPEED = 0.35;
+      const PARALLAX_SLACK = 0.15;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function updateHeroParallax() {
@@ -62,8 +48,6 @@
 
         const rect = heroSection.getBoundingClientRect();
         const heroHeight = heroSection.offsetHeight;
-        // How far we've scrolled into the hero, clamped so it never moves past
-        // the "spare" image built into the CSS (avoids revealing empty edges).
         const scrolledInto = Math.min(Math.max(-rect.top, 0), heroHeight);
         const maxTranslate = heroHeight * PARALLAX_SLACK;
         const translateY = -Math.min(scrolledInto * PARALLAX_SPEED, maxTranslate);
@@ -83,21 +67,12 @@
       window.addEventListener('resize', updateHeroParallax);
       updateHeroParallax();
 
-      // ---------- LANGUAGE TOGGLE (CZ | EN) ----------
-      // Scalable pattern: every translatable string lives in /lang/<code>.json
-      // (e.g. lang/en.json, lang/cs.json), keyed by dotted paths that match the
-      // data-i18n attribute on the element in HTML (e.g. <h1 data-i18n="hero.title">).
-      // Adding a new language later means dropping in another lang/<code>.json
-      // file and a matching toggle button — no JS here needs to change.
-      // window.pragueTranslations exposes the active strings so other scripts
-      // (like the newsletter handler below) can look up a translated string too.
       const translationsCache = {};
       window.pragueTranslations = {};
 
       const langCzBtn = document.getElementById('lang-cz');
       const langEnBtn = document.getElementById('lang-en');
 
-      // Resolves a dotted path like "see.card1.title" against a nested object.
       function resolveKey(obj, path) {
         return path.split('.').reduce(function (acc, part) {
           return acc && typeof acc === 'object' ? acc[part] : undefined;
@@ -135,9 +110,6 @@
           window.pragueTranslations = strings;
           translatePage(strings);
         } catch (err) {
-          // If the JSON file can't be fetched (e.g. opened as a local file://
-          // page without a server), the page just stays in its current text
-          // instead of breaking.
           console.error(err);
         }
       }
@@ -149,7 +121,6 @@
       langCzBtn.addEventListener('click', function () { applyLanguage('cs'); });
       langEnBtn.addEventListener('click', function () { applyLanguage('en'); });
 
-      // ---------- NAV SCROLL STATE (transparent over hero, red once scrolled) ----------
       const siteNav = document.getElementById('site-nav');
       function updateNavScrollState() {
         siteNav.classList.toggle('scrolled', window.scrollY > 40);
@@ -157,7 +128,6 @@
       window.addEventListener('scroll', updateNavScrollState, { passive: true });
       updateNavScrollState();
 
-      // ---------- MOBILE MENU ----------
       const menuBtn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       menuBtn.addEventListener('click', function () {
@@ -169,7 +139,6 @@
         a.addEventListener('click', function () { menu.classList.add('hidden'); });
       });
 
-      // ---------- TRAM TRACK (reverse-S, scroll-scrubbed) ----------
       const journey = document.getElementById('tram-journey');
       const svg = document.getElementById('tram-track-svg');
       const railBed = document.getElementById('rail-bed');
@@ -178,21 +147,16 @@
       const tiesGroup = document.getElementById('rail-ties');
       const tramPos = document.getElementById('tram-pos');
 
-      const TRAM_W = 205; // a little bigger again
-      const RAIL_GAP = 9;      // distance between the two rails
-      const TIE_EVERY = 4;     // draw a sleeper every Nth sample
-      const SAMPLES = 90;      // resolution of the curve
-      const TANGENT_EPS = 6;   // how far to look on each side when finding the curve's direction
+      const TRAM_W = 205;
+      const RAIL_GAP = 9;
+      const TIE_EVERY = 4;
+      const SAMPLES = 90;
+      const TANGENT_EPS = 6;
 
-      // A hidden spine path used only for sampling — not rendered directly.
       const spine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       let pathLength = 0;
       let tramAspect = 95 / 150;
 
-      // Which way the tram is currently "assigned" to face at the terminus. It starts
-      // outbound (top -> bottom). Once it reaches the bottom it turns around and stays
-      // turned around — even while scrolling back up — until it reaches the top again,
-      // like a real tram reversing at the end of the line instead of driving backward.
       let returning = false;
 
       function buildTrack() {
@@ -200,7 +164,6 @@
         const H = journey.offsetHeight;
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
 
-        // Waypoints for a reverse-S: right -> left (Things to See), then left -> right (Getting Around)
         const p0 = { x: W * 0.85, y: H * 0.05 };
         const pm = { x: W * 0.13, y: H * 0.50 };
         const p2 = { x: W * 0.85, y: H * 0.96 };
@@ -216,10 +179,6 @@
         pathLength = spine.getTotalLength();
         railBed.setAttribute('d', d);
 
-        // Sample the spine and offset perpendicular to it to build two real rails + sleepers.
-        // Tangent is taken as a *centered* difference (a point before AND after, both clamped to
-        // the path's real range) so it never collapses to a zero-length vector at the very ends —
-        // that collapse was what pinched the rails into a sharp triangle at the track's tips.
         const left = [];
         const right = [];
         const ties = [];
@@ -255,10 +214,6 @@
         }).join('');
       }
 
-      // Eases the tram's motion so it decelerates approaching either end of the
-      // track (a classic smoothstep curve) instead of moving at a constant rate
-      // tied 1:1 to scroll and just stopping dead. Motion stays fastest through
-      // the middle of the curve and eases out near both termini.
       function easeInOut(t) {
         return t * t * (3 - 2 * t);
       }
@@ -273,8 +228,6 @@
         let progress = (viewportCenter - wrapperTop) / wrapperHeight;
         progress = Math.min(1, Math.max(0, progress));
 
-        // Flip the "returning" state only at the two termini, so ordinary scroll jitter
-        // mid-curve can never cause a flicker — only actually reaching an end can.
         if (progress >= 1) returning = true;
         if (progress <= 0) returning = false;
 
@@ -285,11 +238,6 @@
 
         tramPos.style.transform = 'translate(' + (pt.x - TRAM_W / 2) + 'px,' + (pt.y - tramH / 2) + 'px)';
 
-        // Native artwork faces left. Outbound: faces left for the first half (moving
-        // right -> left), then right for the second half (moving left -> right). Once it
-        // has turned around at the bottom terminus, that whole mapping is mirrored so the
-        // return trip up the same curve reads correctly instead of looking like it's
-        // reversing.
         const half = eased <= 0.5 ? 1 : -1;
         const flip = returning ? -half : half;
         tramSprite.style.transform = 'scaleX(' + flip + ')';
@@ -325,7 +273,6 @@
       buildTrack();
       updateTramPosition();
 
-      // ---------- NEWSLETTER FORM ----------
       const form = document.getElementById('newsletter-form');
       const emailInput = document.getElementById('newsletter-email');
       const message = document.getElementById('newsletter-message');
